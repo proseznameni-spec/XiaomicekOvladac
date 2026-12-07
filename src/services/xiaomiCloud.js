@@ -764,23 +764,23 @@ function vyhodnotDetailniStavVysavace({
     };
   }
 
-  // 9 & 10 - nabíjí se ve stanici (do 99 %) vs. připraven ve stanici k úklidu (100 %)
+  // 9 & 10 - připraven ve stanici k úklidu (100 %) vs. nabíjí se ve stanici (do 99 %)
   if (jeVeStanici) {
-    if (urovenBaterie < 100 || kodStavu === 5 || kodStavu === 9) {
+    if (urovenBaterie >= 100) {
       return {
-        detailniKodStavu: 9,
-        textStavu: 'Nabíjí se ve stanici',
+        detailniKodStavu: 10,
+        textStavu: 'Připraven ve stanici k úklidu',
         jeVeStanici: true,
-        textBaterieVeStanici: 'Nabíjení',
-        muzeSpustitNovyUklid: urovenBaterie >= 15,
+        textBaterieVeStanici: 'Nabito',
+        muzeSpustitNovyUklid: true,
       };
     }
     return {
-      detailniKodStavu: 10,
-      textStavu: 'Připraven ve stanici k úklidu',
+      detailniKodStavu: 9,
+      textStavu: 'Nabíjí se ve stanici',
       jeVeStanici: true,
-      textBaterieVeStanici: 'Nabito',
-      muzeSpustitNovyUklid: true,
+      textBaterieVeStanici: 'Nabíjení',
+      muzeSpustitNovyUklid: urovenBaterie >= 15,
     };
   }
 

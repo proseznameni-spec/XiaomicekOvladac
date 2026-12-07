@@ -2,13 +2,13 @@
   "expo": {
     "name": "Xiaomíček",
     "slug": "xiaomicek-ovladac",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/ikona-plocha.png",
     "userInterfaceStyle": "light",
     "android": {
       "package": "com.kruvl75.xiaomicek",
-      "versionCode": 4,
+      "versionCode": 5,
       "permissions": [
         "USE_BIOMETRIC",
         "USE_FINGERPRINT",

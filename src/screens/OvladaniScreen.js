@@ -1234,7 +1234,7 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
   };
 
   const sestavTextDiagnostiky = () => {
-    const hlavicka = `=== DIAGNOSTIKA XIAOMÍČEK v1.0.3 (${new Date().toLocaleString('cs-CZ')}) ===`;
+    const hlavicka = `=== DIAGNOSTIKA XIAOMÍČEK v1.0.4 (${new Date().toLocaleString('cs-CZ')}) ===`;
     const vlastnosti = (stavRobota?.diagnostikaMapy || [])
       .filter((radek) => !radek.startsWith('Akce MIoT:') && !radek.startsWith('Parametry MIoT:'))
       .join('\n');
@@ -1823,8 +1823,8 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
 
         {/* HLÁŠENÍ VYSAVAČE ZE SERVERU (ZÁKLADNÍ 24H / ROZŠÍŘENÉ TÝDEN-MĚSÍC-ROK) */}
         <View style={styles.karta}>
-          <View style={styles.sekceHlavicka}>
-            <Text style={styles.sekceNadpis}>📋 Hlášení vysavače ze serveru</Text>
+          <Text style={styles.sekceNadpis}>📋 Hlášení vysavače ze serveru</Text>
+          <View style={styles.sekcePodHlavickaRadek}>
             <TouchableOpacity
               style={styles.pridatRutinuBtn}
               onPress={() => obnovitStav(false, false)}
@@ -1933,27 +1933,25 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
 
         {/* MÍSTNOSTI + DOMINANTNÍ TLAČÍTKO „UKLIDIT CELÝ BYT S VOLBOU ÚKLIDU“ */}
         <View style={styles.karta}>
-          <View style={styles.sekceHlavicka}>
-            <Text style={styles.sekceNadpis}>🗺️ Vyberte místnosti nebo celý byt</Text>
-            <View style={{ flexDirection: 'row', gap: 6 }}>
+          <Text style={styles.sekceNadpis}>🗺️ Vyberte místnosti nebo celý byt</Text>
+          <View style={styles.sekcePodHlavickaRadek}>
+            <TouchableOpacity
+              style={styles.pridatRutinuBtn}
+              onPress={() => obnovitStav(false, true)}
+              disabled={aktualizujeMapu}
+            >
+              <Text style={styles.pridatRutinuText}>
+                {aktualizujeMapu ? '⏳ Načítám...' : '🔄 Aktualizovat'}
+              </Text>
+            </TouchableOpacity>
+            {muzeUpravovatMistnosti && (
               <TouchableOpacity
                 style={styles.pridatRutinuBtn}
-                onPress={() => obnovitStav(false, true)}
-                disabled={aktualizujeMapu}
+                onPress={() => setModalCloudMapa(true)}
               >
-                <Text style={styles.pridatRutinuText}>
-                  {aktualizujeMapu ? '⏳ Načítám...' : '🔄 Aktualizovat'}
-                </Text>
+                <Text style={styles.pridatRutinuText}>⚙️ Správa</Text>
               </TouchableOpacity>
-              {muzeUpravovatMistnosti && (
-                <TouchableOpacity
-                  style={styles.pridatRutinuBtn}
-                  onPress={() => setModalCloudMapa(true)}
-                >
-                  <Text style={styles.pridatRutinuText}>⚙️ Správa</Text>
-                </TouchableOpacity>
-              )}
-            </View>
+            )}
           </View>
 
           <View style={styles.infoMistnostiBox}>
@@ -2167,8 +2165,8 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
 
         {/* ÚDRŽBA A KONTROLA SENZORŮ */}
         <View style={styles.karta}>
-          <View style={styles.sekceHlavicka}>
-            <Text style={styles.sekceNadpis}>🔍 Údržba a kontrola senzorů</Text>
+          <Text style={styles.sekceNadpis}>🔍 Údržba a kontrola senzorů</Text>
+          <View style={styles.sekcePodHlavickaRadek}>
             <TouchableOpacity
               style={styles.pridatRutinuBtn}
               onPress={() =>
@@ -2225,14 +2223,14 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
 
         {/* RYCHLÉ RUTINY JEDNÍM KLEPNUTÍM */}
         <View style={styles.karta}>
-          <View style={styles.sekceHlavicka}>
-            <Text style={styles.sekceNadpis}>⚡ Rychlé rutiny jedním klepnutím</Text>
-            {muzeUpravovatMistnosti && (
+          <Text style={styles.sekceNadpis}>⚡ Rychlé rutiny jedním klepnutím</Text>
+          {muzeUpravovatMistnosti && (
+            <View style={styles.sekcePodHlavickaRadek}>
               <TouchableOpacity style={styles.pridatRutinuBtn} onPress={otevritTvurceRutiny}>
                 <Text style={styles.pridatRutinuText}>+ Nová</Text>
               </TouchableOpacity>
-            )}
-          </View>
+            </View>
+          )}
 
           {rutinyProTentoVysavac.length === 0 ? (
             <Text style={styles.prazdnyText}>
@@ -2276,14 +2274,14 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
 
         {/* PLÁNOVANÝ ÚKLID (ČASOVAČ) */}
         <View style={styles.karta}>
-          <View style={styles.sekceHlavicka}>
-            <Text style={styles.sekceNadpis}>⏰ Plánovaný úklid (časovač)</Text>
-            {muzeUpravovatMistnosti && (
+          <Text style={styles.sekceNadpis}>⏰ Plánovaný úklid (časovač)</Text>
+          {muzeUpravovatMistnosti && (
+            <View style={styles.sekcePodHlavickaRadek}>
               <TouchableOpacity style={styles.pridatRutinuBtn} onPress={otevritNovyPlan}>
                 <Text style={styles.pridatRutinuText}>+ Přidat plán</Text>
               </TouchableOpacity>
-            )}
-          </View>
+            </View>
+          )}
 
           {planyProTentoVysavac.length === 0 ? (
             <Text style={styles.prazdnyText}>
@@ -2780,7 +2778,7 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
       <Modal visible={modalNapoveda} transparent animationType="slide">
         <View style={styles.modalPozadi}>
           <View style={styles.modalKarta}>
-            <Text style={styles.modalNadpis}>📖 Nápověda k aplikaci Xiaomíček (v1.0.3)</Text>
+            <Text style={styles.modalNadpis}>📖 Nápověda k aplikaci Xiaomíček (v1.0.4)</Text>
             <ScrollView showsVerticalScrollIndicator={false}>
               <View style={styles.napovedaSekceBox}>
                 <Text style={styles.napovedaSekceNadpis}>1. Jak funguje výběr úklidu</Text>
@@ -2831,7 +2829,7 @@ export default function OvladaniScreen({ relace, onAktualizovatRelaci, onOdhlasi
                   ⚖️ Duševní vlastnictví a licence
                 </Text>
                 <Text style={[styles.napovedaSekceText, { color: '#1E3A8A' }]}>
-                  Aplikace Xiaomíček (verze 1.0.3) je duševním vlastnictvím autora{' '}
+                  Aplikace Xiaomíček (verze 1.0.4) je duševním vlastnictvím autora{' '}
                   <Text style={{ fontWeight: '800' }}>Vladimír Krupka © 1975</Text>. Poskytována je
                   zcela zdarma bez jakýchkoliv poplatků.
                 </Text>
@@ -4165,7 +4163,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 8,
   },
-  sekceNadpis: { fontSize: 16, fontWeight: '800', color: '#0F172A', flexShrink: 1 },
+  sekcePodHlavickaRadek: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 8,
+    marginBottom: 10,
+  },
+  sekceNadpis: { fontSize: 16, fontWeight: '800', color: '#0F172A' },
   napovedaText: { fontSize: 13, color: '#64748B', marginBottom: 10, lineHeight: 18 },
   prazdnyText: { fontSize: 13.5, color: '#64748B', lineHeight: 19 },
 
@@ -4447,32 +4453,130 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 10,
   },
-  napovedaSekceNadpis: { fontSize: 14, fontWeight: '800', color: '#0F172A', marginBottom: 5 },
+  napovedaSekceNadpis: { fontSize: 14, fontWeight: '800', color: '#0F172A', marginBottom: 4 },
   napovedaSekceText: { fontSize: 13, color: '#334155', lineHeight: 19 },
 
-  parametrPopisek: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#64748B',
-    marginTop: 10,
-    marginBottom: 6,
-  },
-  typUkliduMrizka: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  typKartaBtn: {
-    width: '48%',
+  uzivatelKarta: {
     backgroundColor: '#F8FAFC',
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: '#CBD5E1',
     borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 8,
+    padding: 12,
+    marginBottom: 10,
+  },
+  uzivatelJmeno: { fontSize: 15, fontWeight: '800', color: '#0F172A' },
+  uzivatelPrava: { fontSize: 12.5, color: '#475569', marginTop: 3, lineHeight: 17 },
+
+  senzorSouhrnBox: {
+    borderWidth: 1.5,
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 12,
+  },
+  senzorPolozka: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 12,
+    padding: 11,
+    marginBottom: 8,
+  },
+  senzorPolozkaHotova: {
+    backgroundColor: '#F0FDF4',
+    borderColor: '#86EFAC',
+  },
+  senzorUmisteni: {
+    fontSize: 10.5,
+    fontWeight: '800',
+    color: '#2563EB',
+    letterSpacing: 0.5,
+  },
+  senzorNazev: { fontSize: 14, fontWeight: '800', color: '#0F172A', marginTop: 1 },
+  senzorPopis: { fontSize: 12.5, color: '#475569', marginTop: 2, lineHeight: 17 },
+  ukoncitKontroluBtn: {
+    marginTop: 10,
+    backgroundColor: '#DC2626',
+    paddingVertical: 14,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 72,
   },
-  typKartaBtnAktivni: { backgroundColor: '#2563EB', borderColor: '#1D4ED8' },
-  typKartaIkona: { fontSize: 22, marginBottom: 4 },
-  typKartaText: { fontSize: 13, fontWeight: '800', color: '#334155', textAlign: 'center' },
+
+  zakazanaModalNadpis: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#B91C1C',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  navodBox: {
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 12,
+    padding: 12,
+    marginVertical: 10,
+  },
+  navodNadpis: { fontSize: 14, fontWeight: '800', color: '#0F172A', marginBottom: 6 },
+  navodKrok: { fontSize: 13, color: '#334155', lineHeight: 19, marginBottom: 4 },
+  odemknoutZonuBtn: {
+    backgroundColor: '#DCFCE7',
+    borderWidth: 1,
+    borderColor: '#86EFAC',
+    paddingVertical: 13,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  odemknoutZonuText: {
+    color: '#166534',
+    fontWeight: '800',
+    fontSize: 13.5,
+    textAlign: 'center',
+  },
+
+  parametrPopisek: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: '#475569',
+    marginTop: 12,
+    marginBottom: 6,
+  },
+  typUkliduMrizka: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 8,
+  },
+  typKartaBtn: {
+    width: '48.5%',
+    minHeight: 74,
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1.5,
+    borderColor: '#CBD5E1',
+    borderRadius: 14,
+    paddingHorizontal: 8,
+    paddingVertical: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+  },
+  typKartaBtnAktivni: {
+    backgroundColor: '#2563EB',
+    borderColor: '#1D4ED8',
+  },
+  typKartaIkona: { fontSize: 22 },
+  typKartaText: {
+    fontWeight: '800',
+    color: '#1E293B',
+    fontSize: 13,
+    textAlign: 'center',
+  },
   typKartaTextAktivni: { color: '#FFFFFF' },
 
   volbyRadek: { flexDirection: 'row', gap: 6 },
@@ -4481,31 +4585,39 @@ const styles = StyleSheet.create({
     backgroundColor: '#F1F5F9',
     paddingVertical: 10,
     paddingHorizontal: 4,
-    borderRadius: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: 'transparent',
   },
   volbaBtnAktivni: { backgroundColor: '#2563EB', borderColor: '#1D4ED8' },
-  volbaText: { fontSize: 12.5, fontWeight: '700', color: '#334155', textAlign: 'center' },
-  roleVolbaText: { lineHeight: 17 },
-  volbaTextAktivni: { color: '#FFFFFF', fontWeight: '800' },
+  volbaText: {
+    fontWeight: '700',
+    color: '#334155',
+    fontSize: 12.5,
+    textAlign: 'center',
+  },
+  roleVolbaText: {
+    lineHeight: 17,
+  },
+  volbaTextAktivni: { color: '#FFFFFF' },
 
   modalPozadi: {
     flex: 1,
-    backgroundColor: 'rgba(15,23,42,0.55)',
+    backgroundColor: 'rgba(15, 23, 42, 0.55)',
     justifyContent: 'center',
-    padding: 18,
+    padding: 20,
   },
-  modalKarta: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 18,
-    maxHeight: '88%',
+  modalKarta: { backgroundColor: '#FFFFFF', borderRadius: 22, padding: 20, maxHeight: '88%' },
+  modalNadpis: {
+    fontSize: 19,
+    fontWeight: '800',
+    color: '#0F172A',
+    marginBottom: 10,
+    textAlign: 'center',
   },
-  modalNadpis: { fontSize: 18, fontWeight: '800', color: '#0F172A', marginBottom: 10 },
-  modalText: { fontSize: 14, color: '#334155', lineHeight: 20 },
+  modalText: { fontSize: 14.5, color: '#334155', fontWeight: '600' },
   malyPopisek: { fontSize: 12, color: '#64748B', marginTop: 2 },
   prepinacRadek: {
     flexDirection: 'row',
@@ -4517,9 +4629,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#F8FAFC',
     borderWidth: 1,
     borderColor: '#E2E8F0',
-    borderRadius: 12,
+    borderRadius: 14,
     padding: 12,
-    marginTop: 10,
+    marginTop: 8,
+  },
+  qrBox: { alignItems: 'center', marginVertical: 12 },
+  qrPopisek: {
+    textAlign: 'center',
+    fontSize: 13,
+    color: '#475569',
+    marginTop: 12,
+    lineHeight: 18,
   },
   vstup: {
     backgroundColor: '#F8FAFC',
@@ -4528,119 +4648,18 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     fontSize: 15,
-    marginBottom: 8,
-  },
-  vstupJmenoChybi: {
-    backgroundColor: '#FEF2F2',
-    borderWidth: 2,
-    borderColor: '#DC2626',
-  },
-  vstupJmenoPlatny: {
-    backgroundColor: '#F0FDF4',
-    borderWidth: 2,
-    borderColor: '#16A34A',
-  },
-  testHlasuBtn: {
-    backgroundColor: '#EFF6FF',
-    padding: 12,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 10,
-  },
-  testHlasuText: { color: '#1D4ED8', fontWeight: '800', textAlign: 'center' },
-  qrBox: {
-    alignItems: 'center',
-    marginTop: 12,
-    padding: 12,
-    backgroundColor: '#F8FAFC',
-    borderRadius: 14,
-  },
-  qrPopisek: { fontSize: 12.5, color: '#475569', textAlign: 'center', marginTop: 10 },
-  zavritBtn: {
-    backgroundColor: '#E2E8F0',
-    padding: 13,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 12,
-  },
-  ukoncitKontroluBtn: {
-    backgroundColor: '#FEE2E2',
-    borderWidth: 1.5,
-    borderColor: '#DC2626',
-    padding: 13,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 12,
-  },
-  zavritBtnText: { fontWeight: '800', color: '#0F172A', textAlign: 'center' },
-
-  uzivatelKarta: {
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 8,
-  },
-  uzivatelJmeno: { fontSize: 14.5, fontWeight: '800', color: '#0F172A' },
-  uzivatelPrava: { fontSize: 12.5, color: '#475569', marginTop: 3 },
-  malaAkceBtn: {
-    backgroundColor: '#EFF6FF',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
-  },
-  malaAkceText: { fontSize: 12, fontWeight: '800', color: '#1D4ED8' },
-
-  senzorSouhrnBox: {
-    borderWidth: 1.5,
-    borderRadius: 12,
-    padding: 12,
     marginBottom: 10,
   },
-  senzorPolozka: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    padding: 11,
-    marginBottom: 8,
+  vstupJmenoChybi: {
+    borderWidth: 2,
+    borderColor: '#DC2626',
+    backgroundColor: '#FEF2F2',
   },
-  senzorPolozkaHotova: {
+  vstupJmenoPlatny: {
+    borderWidth: 2,
+    borderColor: '#16A34A',
     backgroundColor: '#F0FDF4',
-    borderColor: '#86EFAC',
   },
-  senzorUmisteni: { fontSize: 10.5, fontWeight: '800', color: '#2563EB' },
-  senzorNazev: { fontSize: 14, fontWeight: '800', color: '#0F172A', marginTop: 1 },
-  senzorPopis: { fontSize: 12.5, color: '#475569', marginTop: 2, lineHeight: 17 },
-
-  zakazanaModalNadpis: { fontSize: 18, fontWeight: '800', color: '#B91C1C', marginBottom: 8 },
-  navodBox: {
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    padding: 12,
-    marginVertical: 10,
-  },
-  navodNadpis: { fontSize: 13.5, fontWeight: '800', color: '#0F172A', marginBottom: 6 },
-  navodKrok: { fontSize: 13, color: '#334155', lineHeight: 19, marginBottom: 4 },
-  odemknoutZonuBtn: {
-    backgroundColor: '#DCFCE7',
-    borderWidth: 1,
-    borderColor: '#86EFAC',
-    padding: 12,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  odemknoutZonuText: { color: '#166534', fontWeight: '800', fontSize: 13.5, textAlign: 'center' },
   cloudMistnostRadek: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -4649,19 +4668,34 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#F1F5F9',
   },
-
+  malaAkceBtn: {
+    backgroundColor: '#EFF6FF',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  malaAkceText: { color: '#1D4ED8', fontWeight: '700', fontSize: 12 },
+  testHlasuBtn: {
+    backgroundColor: '#EFF6FF',
+    padding: 12,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 10,
+  },
+  testHlasuText: { color: '#1D4ED8', fontWeight: '800', fontSize: 14, textAlign: 'center' },
   diagnostikaScroll: {
     backgroundColor: '#0F172A',
     borderRadius: 12,
     padding: 12,
-    maxHeight: 330,
-    marginBottom: 12,
+    maxHeight: 310,
+    marginVertical: 8,
   },
   diagnostikaText: {
     color: '#E2E8F0',
     fontSize: 11.5,
     fontFamily: 'monospace',
-    lineHeight: 16,
+    lineHeight: 17,
   },
   kopirovatDiagBtn: {
     backgroundColor: '#2563EB',
@@ -4670,4 +4704,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  zavritBtn: {
+    marginTop: 10,
+    backgroundColor: '#0F172A',
+    padding: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  zavritBtnText: { color: '#FFFFFF', fontWeight: '800', fontSize: 15, textAlign: 'center' },
 });
